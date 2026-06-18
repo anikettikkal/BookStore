@@ -1,0 +1,36 @@
+﻿@model BookStore.ViewModels.LoginViewModel
+
+<h1>Login</h1>
+@if (User.Identity!.IsAuthenticated)
+{
+    <span>
+        Welcome,
+        @User.Identity.Name
+    </span>
+}
+<form method="post">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+
+        <label asp-for="Username"></label>
+
+        <input asp-for="Username"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label asp-for="Password"></label>
+
+        <input asp-for="Password"
+               type="password"
+               class="form-control" />
+
+    </div>
+
+    <button class="btn btn-primary">
+        Login
+    </button>
+
+</form>
